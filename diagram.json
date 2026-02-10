@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 48, "left": 187.24, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 104.3, "left": -38.6, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 14, "left": 435.1, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw2", "top": 186.8, "left": 435.1, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 390,
+      "left": 71,
+      "attrs": { "color": "red", "flip": "" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 390,
+      "left": 195.8,
+      "attrs": { "color": "red", "flip": "" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": 390, "left": 330.2, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v153.6", "h364.8", "v-249.6" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v19.2", "h37.6", "v-115.2" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v28.8", "h57.2", "v-86.4" ] ],
+    [ "sw1:1", "esp:GND.2", "green", [ "v48" ] ],
+    [ "sw2:1", "esp:GND.2", "green", [ "v0", "h-9.6", "v-105.6" ] ],
+    [ "led1:A", "esp:25", "green", [ "v0", "h38.4", "v-278.4" ] ],
+    [ "led2:A", "esp:26", "green", [ "v0", "h9.6", "v-38.4", "h-86.4", "v-230.4" ] ],
+    [ "led3:A", "esp:27", "green", [ "v0", "h9.6", "v-48", "h-211.2", "v-211.2" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v38.4", "h336.4", "v-134.4", "h-76.8", "v-259.2" ] ],
+    [ "led2:C", "esp:GND.2", "green", [ "v28.8", "h202", "v-115.2", "h-76.8", "v-268.8" ] ],
+    [
+      "led3:C",
+      "esp:GND.2",
+      "green",
+      [ "v9.6", "h0.4", "v9.6", "h57.6", "v-96", "h-76.8", "v-278.4" ]
+    ],
+    [ "sw1:2", "esp:35", "green", [ "v9.6", "h-172.7", "v-19.2", "h-105.6", "v86.4", "h-9.6" ] ],
+    [ "sw1:3", "esp:3V3", "green", [ "v0", "h-172.6", "v-19.2", "h-124.8" ] ],
+    [ "sw2:2", "esp:4", "green", [ "v9.6", "h-28.7", "v-38.4" ] ],
+    [ "sw2:3", "esp:3V3", "green", [ "v9.6", "h19.4", "v-220.8", "h-307.2", "v67.2" ] ]
+  ],
+  "dependencies": {}
+}
